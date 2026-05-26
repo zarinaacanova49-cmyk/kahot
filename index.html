@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="ky">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Quiz Battle</title>
+
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="container">
+
+  <h1>Quiz Battle</h1>
+  <p>Kahoot сыяктуу онлайн тест оюну</p>
+
+  <div class="box" id="addBox">
+    <h2>Мугалим үчүн суроо түзүү</h2>
+
+    <input id="qText" placeholder="Суроону жаз">
+    <input id="a0" placeholder="1-вариант">
+    <input id="a1" placeholder="2-вариант">
+    <input id="a2" placeholder="3-вариант">
+    <input id="a3" placeholder="4-вариант">
+
+    <select id="correct">
+      <option value="0">Туура жооп: 1-вариант</option>
+      <option value="1">Туура жооп: 2-вариант</option>
+      <option value="2">Туура жооп: 3-вариант</option>
+      <option value="3">Туура жооп: 4-вариант</option>
+    </select>
+
+    <input id="timeInput" type="number" value="15" placeholder="Таймер секунд">
+
+    <br>
+
+    <button onclick="addQuestion()">Суроо кошуу</button>
+    <button onclick="startQuiz()">Өзүм текшерип көрүү</button>
+    <button onclick="createLink()">Окуучуларга ссылка түзүү</button>
+
+    <p id="count">Кошулган суроо: 0</p>
+
+    <div id="linkText"></div>
+  </div>
+
+  <div class="box hidden" id="quizBox">
+    <div class="timer">Убакыт: <span id="timer">15</span></div>
+
+    <h2 id="question"></h2>
+
+    <div class="answers">
+      <button class="red" onclick="checkAnswer(0)" id="btn0"></button>
+      <button class="blue" onclick="checkAnswer(1)" id="btn1"></button>
+      <button class="yellow" onclick="checkAnswer(2)" id="btn2"></button>
+      <button class="green" onclick="checkAnswer(3)" id="btn3"></button>
+    </div>
+
+    <p class="result" id="result"></p>
+    <p>Упай: <span id="score">0</span></p>
+
+    <button onclick="nextQuestion()">Кийинки суроо</button>
+  </div>
+
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
